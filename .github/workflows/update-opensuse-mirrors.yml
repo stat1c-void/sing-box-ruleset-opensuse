@@ -1,0 +1,56 @@
+name: Update openSUSE Leap 16 mirrors rule-set
+
+on:
+  schedule:
+    - cron: "0 3 * * *"
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - update-opensuse-mirrors.py
+      - .github/workflows/update-opensuse-mirrors.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-opensuse-mirrors
+  cancel-in-progress: false
+
+env:
+  SING_BOX_VERSION: "1.14.11"
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ github.head_ref || github.ref_name }}
+
+      - name: Install sing-box
+        run: |
+          set -euo pipefail
+          archive="sing-box-${SING_BOX_VERSION}-linux-amd64.tar.gz"
+          curl -fsSL --retry 3 --max-time 120 \
+            "https://github.com/SagerNet/sing-box/releases/download/v${SING_BOX_VERSION}/${archive}" \
+            -o "/tmp/${archive}"
+          tar -xzf "/tmp/${archive}" -C /tmp
+          sudo install -m 0755 \
+            "/tmp/sing-box-${SING_BOX_VERSION}-linux-amd64/sing-box" \
+            /usr/local/bin/sing-box
+          sing-box version
+
+      - name: Build openSUSE Leap 16 mirrors rule-set
+        run: python3 update-opensuse-mirrors.py
+
+      - name: Commit built files
+        # yamllint disable-line rule:line-length
+        uses: stefanzweifel/git-auto-commit-action@ba8f12b1ba51822476f48735ae8e6308bd9f8be6 # v7.3.1
+        with:
+          commit_message: "chore: build rules [skip ci]"
+          branch: ${{ github.head_ref }}
+          file_pattern: data/**
