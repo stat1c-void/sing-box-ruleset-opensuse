@@ -5,12 +5,19 @@ rule-set containing the hostnames of openSUSE Leap 16 mirrors listed at:
 
 https://download.opensuse.org/report/mirrors?project=16.0
 
-It also contains the following `domain_suffix` rules: `.opensuse.org`, `.opensu.se` and `.susecloud.net`.
-
 The rule-set is rebuilt daily by GitHub Actions and committed to
 `data/opensuse-leap-16.srs` when the mirror list changes.
 
+## Other openSUSE versions
+
+Right now it only tracks Leap 16 (built for personal use). Create an issue if
+you need other distro versions - I think it would be trivial to add.
+
 ## Usage
+
+The rule-set matches mirror hostnames using the headless-rule `domain` field.
+It also contains the following `domain_suffix` rules: `.opensuse.org`,
+`.opensu.se` and `.susecloud.net`.
 
 Reference the compiled binary rule-set from your sing-box configuration:
 
@@ -33,8 +40,6 @@ Reference the compiled binary rule-set from your sing-box configuration:
   }
 }
 ```
-
-The rule-set matches mirror hostnames using the headless-rule `domain` field.
 
 ## Local build
 
