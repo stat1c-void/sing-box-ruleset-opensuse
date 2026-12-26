@@ -5,7 +5,7 @@ from __future__ import annotations
 import json
 import subprocess
 import urllib.request
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, field
 from html.parser import HTMLParser
 from pathlib import Path
 
@@ -21,7 +21,8 @@ COMPILE_TIMEOUT_SECONDS = 60
 
 @dataclass(frozen=True)
 class HeadlessRule:
-    domain: list[str]
+    domain: list[str] = field(default_factory=list)
+    domain_suffix: list[str] = field(default_factory=list)
 
 
 @dataclass(frozen=True)
@@ -81,7 +82,12 @@ def parse_mirror_hostnames(html: str) -> list[str]:
 def build_ruleset(hostnames: list[str]) -> RuleSet:
     return RuleSet(
         version=RULE_SET_VERSION,
-        rules=[HeadlessRule(domain=hostnames)],
+        rules=[
+            HeadlessRule(
+                domain=hostnames,
+                domain_suffix=[".opensuse.org", ".opensu.se", ".susecloud.net"],
+            ),
+        ],
     )
 
 

@@ -5,6 +5,8 @@ rule-set containing the hostnames of openSUSE Leap 16 mirrors listed at:
 
 https://download.opensuse.org/report/mirrors?project=16.0
 
+It also contains the following `domain_suffix` rules: `.opensuse.org`, `.opensu.se` and `.susecloud.net`.
+
 The rule-set is rebuilt daily by GitHub Actions and committed to
 `data/opensuse-leap-16.srs` when the mirror list changes.
 
@@ -19,9 +21,7 @@ Reference the compiled binary rule-set from your sing-box configuration:
       {
         "type": "remote",
         "tag": "opensuse-mirrors",
-        "format": "binary",
-        "url": "https://raw.githubusercontent.com/stat1c-void/sing-box-ruleset-opensuse/main/data/opensuse-leap-16.srs",
-        "download_detour": "direct"
+        "url": "https://raw.githubusercontent.com/stat1c-void/sing-box-ruleset-opensuse/main/data/opensuse-leap-16.srs"
       }
     ],
     "rules": [
@@ -34,7 +34,6 @@ Reference the compiled binary rule-set from your sing-box configuration:
 }
 ```
 
-Replace `<owner>` with the GitHub user or organization hosting this repository.
 The rule-set matches mirror hostnames using the headless-rule `domain` field.
 
 ## Local build
