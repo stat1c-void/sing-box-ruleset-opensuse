@@ -17,7 +17,7 @@ permissions:
   contents: read
 
 jobs:
-  python-lint:
+  python-lint-and-test:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -50,6 +50,9 @@ jobs:
 
       - name: Run ty type check
         run: uvx ty check
+
+      - name: Run tests
+        run: uv run pytest --tb=long -vv --durations=10 -ra
 
   third-party-lint:
     name: Third-party Linters
