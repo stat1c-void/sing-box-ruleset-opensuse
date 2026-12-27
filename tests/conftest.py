@@ -33,3 +33,12 @@ def mirror_script() -> ModuleType:
 @pytest.fixture(scope="session")
 def mirror_report_html() -> str:
     return (FIXTURES_DIR / "mirror-report.html").read_text(encoding="utf-8")
+
+
+@pytest.fixture(scope="session")
+def expected_fixture_hostnames() -> list[str]:
+    return [
+        "mirror-a.example.org",
+        "mirror-b.example.org",
+        "mirror.opensuse.org",
+    ]
