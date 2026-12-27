@@ -7,7 +7,11 @@ updates:
     cooldown:
       default-days: 7
     groups:
-      all: {}
+      all:
+        update-types:
+          - major
+          - minor
+          - patch
 
   - package-ecosystem: uv
     directory: /
@@ -19,4 +23,8 @@ updates:
       semver-minor-days: 7
       semver-patch-days: 7
     groups:
-      all: {}
+      all:
+        update-types:
+          - major
+          - minor
+          - patch
