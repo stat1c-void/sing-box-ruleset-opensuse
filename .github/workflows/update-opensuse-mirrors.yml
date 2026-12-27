@@ -31,6 +31,7 @@ jobs:
         with:
           ref: ${{ github.head_ref || github.ref_name }}
 
+      # yamllint disable rule:line-length
       - name: Install sing-box
         run: |
           set -euo pipefail
@@ -43,6 +44,7 @@ jobs:
             "/tmp/sing-box-${SING_BOX_VERSION}-linux-amd64/sing-box" \
             /usr/local/bin/sing-box
           sing-box version
+      # yamllint enable rule:line-length
 
       - name: Build openSUSE Leap 16 mirrors rule-set
         run: python3 update-opensuse-mirrors.py
