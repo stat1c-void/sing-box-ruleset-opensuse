@@ -14,6 +14,9 @@ dev = [
     "pytest>=9.2.0",
 ]
 
+[tool.uv]
+exclude-newer = "7 days"
+
 [tool.ruff]
 line-length = 99
 
